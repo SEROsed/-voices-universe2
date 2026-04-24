@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="رحلة تفاعلية إلى كواكب المجموعة الشمسية — بيانات موثقة من ناسا مع آيات قرآنية تدل على عظمة الكون">
+<meta name="author" content="Voices of the Universe — Open Source">
+<meta property="og:title" content="Voices of the Universe — أصوات الكون">
+<meta property="og:description" content="رحلة إلى كواكب المجموعة الشمسية بلمسة إسلامية وبيانات موثقة من ناسا">
+<title>Voices of the Universe — أصوات الكون</title>
+<!--
+  ██████████████████████████████████████████
+  █  Voices of the Universe — أصوات الكون  █
+  █  Open Source · MIT License              █
+  █  Data: NASA & ESA (Official)            █
+  █  Pure HTML / CSS / JS — No frameworks   █
+  ██████████████████████████████████████████
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#c9a84c; --gold-l:#f0d080; --gold-d:rgba(201,168,76,0.22);
+  --space:#020510; --glass:rgba(255,255,255,0.04); --shine:rgba(255,255,255,0.07);
+  --tx:#e8dfc8; --txm:rgba(232,223,200,0.58); --txs:rgba(232,223,200,0.36);
+  --r:22px; --ease:0.38s cubic-bezier(0.23,1,0.32,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo','Tajawal',sans-serif;
+  background:var(--space);color:var(--tx);
+  overflow-x:hidden;min-height:100vh;
+  direction:rtl;text-align:right;
+  -webkit-font-smoothing:antialiased;
+}
+p,span,li,div{word-break:break-word;overflow-wrap:break-word}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--space)}
+::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:3px}
+
+/* Starfield */
+#sf{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* Nebulas */
+.nb{position:fixed;border-radius:50%;filter:blur(88px);pointer-events:none;z-index:0;animation:ndrift 22s ease-in-out infinite alternate}
+.nb1{width:640px;height:410px;background:radial-gradient(ellipse,rgba(72,52,160,0.16),transparent 70%);top:-110px;right:-150px}
+.nb2{width:510px;height:510px;background:radial-gradient(ellipse,rgba(10,100,130,0.13),transparent 70%);bottom:180px;left:-110px;animation-delay:-8s}
+.nb3{width:370px;height:270px;background:radial-gradient(ellipse,rgba(180,80,40,0.09),transparent 70%);top:44%;right:21%;animation-delay:-15s}
+@keyframes ndrift{from{transform:translate(0,0) scale(1)}to{transform:translate(28px,18px) scale(1.04)}}
+
+/* Site wrapper */
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto}
+
+/* ─── Float Controls ─── */
+.fctl{position:fixed;top:18px;left:18px;z-index:200;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cbtn{
+  width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--gold-d);
+  background:rgba(8,14,30,0.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:18px;transition:var(--ease);
+  box-shadow:0 4px 18px rgba(0,0,0,0.44),inset 0 1px 0 var(--shine);
+  color:var(--gold);user-select:none;-webkit-user-select:none;border:none;
+  border:1px solid var(--gold-d);
+}
+.cbtn:hover{box-shadow:0 4px 26px rgba(201,168,76,0.26),inset 0 1px 0 rgba(255,255,255,0.12);transform:scale(1.06)}
+.cbtn.on{animation:bpulse 2s ease-in-out infinite}
+@keyframes bpulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.28)}50%{box-shadow:0 0 0 8px rgba(201,168,76,0)}}
+
+/* Lang toggle */
+.lpill{
+  display:flex;border-radius:24px;overflow:hidden;
+  border:1px solid var(--gold-d);
+  background:rgba(8,14,30,0.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 4px 18px rgba(0,0,0,0.38);
+}
+.lopt{
+  padding:7px 13px;font-size:0.7rem;font-family:'Cairo',sans-serif;font-weight:700;
+  cursor:pointer;color:var(--txm);transition:all 0.24s;
+  border:none;background:transparent;white-space:nowrap;
+}
+.lopt.on{background:rgba(201,168,76,0.18);color:var(--gold-l)}
+
+/* ─── Header ─── */
+header{text-align:center;padding:62px 20px 34px}
+.lw{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:26px}
+.lro{
+  width:124px;height:124px;border-radius:50%;
+  border:1px solid rgba(201,168,76,0.3);
+  background:radial-gradient(ellipse at 38% 32%,rgba(201,168,76,0.13),rgba(0,0,0,0.44));
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 48px rgba(201,168,76,0.17),inset 0 1px 0 rgba(255,255,255,0.08);
+  animation:rspin 28s linear infinite;
+}
+.lri{position:absolute;width:104px;height:104px;border-radius:50%;border:1px dashed rgba(201,168,76,0.24);animation:rspin 18s linear infinite reverse}
+@keyframes rspin{to{transform:rotate(360deg)}}
+.li{font-size:50px;filter:drop-shadow(0 0 14px rgba(201,168,76,0.62))}
+
+.st{
+  font-family:'Cinzel',serif;font-size:clamp(1.85rem,5vw,3.3rem);font-weight:900;
+  letter-spacing:0.07em;
+  background:linear-gradient(130deg,#f5dc88 0%,#c9a84c 35%,#fff8e0 65%,#c9a84c 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.1;margin-bottom:9px;direction:ltr;text-align:center;
+}
+.star{font-family:'Amiri',serif;font-size:clamp(1.05rem,2.4vw,1.45rem);color:var(--gold);margin-bottom:5px}
+.ssub{font-size:0.86rem;color:var(--txm);margin-bottom:13px;font-weight:300;line-height:1.7}
+.nbadge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px;padding:5px 15px;font-size:0.69rem;color:var(--txs);letter-spacing:0.07em;
+}
+
+/* ─── Verse Banner ─── */
+.vwrap{padding:0 20px 44px}
+.vb{
+  max-width:850px;margin:0 auto;
+  background:linear-gradient(135deg,rgba(201,168,76,0.07),rgba(201,168,76,0.02));
+  border:1px solid var(--gold-d);border-radius:var(--r);padding:22px 30px 18px;
+  text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  position:relative;overflow:hidden;transition:opacity 0.55s ease;
+}
+.vb::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.vb::after{content:'';position:absolute;bottom:0;left:25%;right:25%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.28),transparent)}
+.vorn{font-family:'Amiri',serif;color:var(--gold);font-size:1.35rem;opacity:0.5;display:block;margin-bottom:5px}
+.vtxt{font-family:'Amiri',serif;font-size:clamp(1.02rem,2.4vw,1.4rem);color:var(--gold-l);line-height:2;margin-bottom:9px;direction:rtl;text-align:center}
+.vref{font-size:0.72rem;color:var(--txs);letter-spacing:0.07em;font-family:'Cairo',sans-serif}
+.vdots{display:flex;justify-content:center;gap:6px;margin-top:13px}
+.vdot{width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.23);cursor:pointer;transition:all 0.3s;border:none}
+.vdot.on{background:var(--gold);transform:scale(1.32)}
+
+/* ─── Section headings ─── */
+.eye{text-align:center;font-family:'Cairo',sans-serif;font-size:0.7rem;letter-spacing:0.22em;color:var(--gold);text-transform:uppercase;margin-bottom:7px;opacity:0.84}
+.sec{text-align:center;font-family:'Cairo',sans-serif;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:700;color:var(--tx);margin-bottom:34px;line-height:1.4}
+
+/* ─── Planets Grid ─── */
+.psec{padding:0 20px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(298px,1fr));gap:20px;margin-bottom:68px}
+.pc{
+  background:var(--glass);border:1px solid var(--gold-d);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;transition:var(--ease);position:relative;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 6px 26px rgba(0,0,0,0.27),inset 0 1px 0 var(--shine);
+  animation:cin 0.54s ease both;direction:rtl;
+}
+@keyframes cin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.pc:hover{transform:translateY(-7px) scale(1.007);border-color:rgba(201,168,76,0.42);box-shadow:0 18px 52px rgba(0,0,0,0.46),0 0 26px rgba(201,168,76,0.09),inset 0 1px 0 rgba(255,255,255,0.09)}
+
+.cvis{position:relative;height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cgl{position:absolute;inset:0;opacity:0.26;transition:opacity 0.4s}
+.pc:hover .cgl{opacity:0.46}
+.psp{
+  width:94px;height:94px;border-radius:50%;position:relative;z-index:1;
+  animation:pflt 6.5s ease-in-out infinite;flex-shrink:0;
+}
+@keyframes pflt{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* Saturn ring */
+.psp.ring::after{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotateX(72deg);
+  width:146px;height:146px;border-radius:50%;
+  border:8px solid rgba(212,176,112,0.42);
+  box-shadow:0 0 0 5px rgba(212,176,112,0.13),0 0 0 10px rgba(212,176,112,0.07);
+  pointer-events:none;
+}
+
+.obadge{
+  position:absolute;top:13px;right:14px;
+  background:rgba(0,0,0,0.48);border:1px solid var(--gold-d);border-radius:10px;
+  padding:2px 11px;font-size:0.67rem;color:var(--gold);font-family:'Cairo',sans-serif;
+  font-weight:600;backdrop-filter:blur(8px);direction:rtl;
+}
+.cbody{padding:17px 19px 19px;direction:rtl}
+.pnen{font-family:'Cinzel',serif;font-size:1.28rem;font-weight:600;color:var(--tx);direction:ltr;text-align:right;margin-bottom:1px}
+.pnar{font-family:'Amiri',serif;font-size:1.02rem;color:var(--gold);margin-bottom:10px;direction:rtl}
+.ptag{font-size:0.79rem;color:var(--txm);margin-bottom:14px;line-height:1.68;direction:rtl;font-family:'Cairo',sans-serif;font-weight:300}
+.srow{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:rtl}
+.spill{
+  background:rgba(255,255,255,0.033);border:1px solid rgba(255,255,255,0.062);
+  border-radius:12px;padding:9px 11px;position:relative;overflow:hidden;direction:rtl;text-align:right;
+}
+.spill::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.26),transparent)}
+.slbl{font-size:0.61rem;color:var(--txs);margin-bottom:3px;font-family:'Cairo',sans-serif;font-weight:400;direction:rtl}
+.sval{font-size:0.81rem;color:var(--tx);font-weight:600;font-family:'Cairo',sans-serif;direction:rtl}
+.exbtn{
+  display:inline-flex;align-items:center;gap:6px;margin-top:13px;
+  background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(201,168,76,0.04));
+  border:1px solid rgba(201,168,76,0.27);border-radius:10px;
+  padding:8px 14px;font-size:0.75rem;color:var(--gold-l);
+  cursor:pointer;transition:all 0.3s;font-family:'Cairo',sans-serif;font-weight:600;direction:rtl;
+}
+.exbtn:hover{background:rgba(201,168,76,0.19);border-color:rgba(201,168,76,0.42);transform:translateY(-1px)}
+
+/* ─── Modal ─── */
+.mov{
+  position:fixed;inset:0;
+  background:rgba(2,5,16,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  z-index:500;display:flex;align-items:center;justify-content:center;padding:14px;
+  opacity:0;pointer-events:none;transition:opacity 0.3s ease;
+}
+.mov.open{opacity:1;pointer-events:all}
+.mo{
+  background:linear-gradient(148deg,rgba(13,20,44,0.98),rgba(6,12,28,0.98));
+  border:1px solid var(--gold-d);border-radius:26px;
+  max-width:652px;width:100%;max-height:90vh;overflow-y:auto;
+  position:relative;
+  box-shadow:0 40px 96px rgba(0,0,0,0.76),0 0 52px rgba(201,168,76,0.07),inset 0 1px 0 var(--shine);
+  transform:scale(0.88) translateY(28px);transition:transform 0.35s cubic-bezier(0.23,1,0.32,1);
+  direction:rtl;
+}
+.mov.open .mo{transform:scale(1) translateY(0)}
+.mo::-webkit-scrollbar{width:3px}
+.mo::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:2px}
+
+.mhero{height:208px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:26px 26px 0 0}
+.mhbg{position:absolute;inset:0;opacity:0.38;border-radius:26px 26px 0 0}
+.mpsp{width:126px;height:126px;border-radius:50%;position:relative;z-index:1;animation:pflt 7s ease-in-out infinite}
+.mpsp.ring::after{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotateX(72deg);
+  width:193px;height:193px;border-radius:50%;
+  border:10px solid rgba(212,176,112,0.4);
+  box-shadow:0 0 0 6px rgba(212,176,112,0.11),0 0 0 12px rgba(212,176,112,0.05);
+  pointer-events:none;
+}
+.mcls{
+  position:absolute;top:13px;left:13px;width:33px;height:33px;border-radius:50%;
+  background:rgba(0,0,0,0.52);border:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:14px;color:var(--txm);transition:all 0.22s;z-index:2;backdrop-filter:blur(8px);
+}
+.mcls:hover{color:white;background:rgba(255,255,255,0.1)}
+
+.mbody{padding:23px 27px 34px;direction:rtl}
+.mnen{font-family:'Cinzel',serif;font-size:1.88rem;font-weight:700;color:var(--tx);direction:ltr;text-align:right;line-height:1.1}
+.mnar{font-family:'Amiri',serif;font-size:1.15rem;color:var(--gold);direction:rtl}
+.mtag{font-size:0.85rem;color:var(--txm);line-height:1.82;margin-bottom:21px;border-right:2.5px solid var(--gold);padding-right:13px;font-family:'Cairo',sans-serif;font-weight:300;direction:rtl}
+
+.msgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:23px;direction:rtl}
+.ms{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.062);border-radius:14px;padding:13px 10px;text-align:center;direction:rtl}
+.msi{font-size:1.38rem;margin-bottom:5px;display:block}
+.msv{font-family:'Cairo',sans-serif;font-size:0.8rem;color:var(--tx);margin-bottom:2px;font-weight:700;direction:rtl;line-height:1.3}
+.msl{font-size:0.59rem;color:var(--txs);font-family:'Cairo',sans-serif;direction:rtl;line-height:1.4}
+
+.msec{font-family:'Cairo',sans-serif;font-size:0.69rem;letter-spacing:0.17em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px;direction:rtl}
+.msec::before{content:'';flex:1;height:1px;background:linear-gradient(270deg,var(--gold-d),transparent)}
+.mdesc{font-size:0.87rem;color:var(--txm);line-height:1.9;margin-bottom:21px;font-family:'Cairo',sans-serif;font-weight:300;direction:rtl;text-align:right}
+.mfl{list-style:none;margin-bottom:21px}
+.mfl li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.036);font-size:0.83rem;color:var(--txm);display:flex;align-items:flex-start;gap:10px;line-height:1.68;font-family:'Cairo',sans-serif;font-weight:300;direction:rtl;text-align:right}
+.mfl li::before{content:'◆';color:var(--gold);font-size:0.47rem;margin-top:7px;flex-shrink:0;order:1}
+.nlink{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.09);border:1px solid rgba(201,168,76,0.27);border-radius:10px;padding:10px 17px;font-size:0.77rem;color:var(--gold-l);text-decoration:none;transition:all 0.3s;font-family:'Cinzel',serif;letter-spacing:0.04em;direction:ltr}
+.nlink:hover{background:rgba(201,168,76,0.17);transform:translateY(-2px)}
+
+/* ─── Cosmos Facts ─── */
+.csec{padding:0 20px 78px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:15px;max-width:1050px;margin:0 auto}
+.fc{background:var(--glass);border:1px solid rgba(255,255,255,0.052);border-radius:18px;padding:21px 19px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:relative;overflow:hidden;transition:var(--ease);direction:rtl;text-align:right}
+.fc:hover{transform:translateY(-4px);border-color:rgba(201,168,76,0.21)}
+.fc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--fcg,linear-gradient(90deg,var(--gold),transparent))}
+.fci{font-size:1.85rem;margin-bottom:10px;display:block}
+.fct{font-family:'Cairo',sans-serif;font-size:0.86rem;color:var(--tx);margin-bottom:7px;font-weight:700;direction:rtl}
+.fcp{font-size:0.79rem;color:var(--txm);line-height:1.76;font-family:'Cairo',sans-serif;font-weight:300;direction:rtl}
+
+/* ─── Footer ─── */
+footer{text-align:center;padding:36px 20px 42px;border-top:1px solid rgba(255,255,255,0.042);position:relative;direction:rtl}
+footer::before{content:'';position:absolute;top:-1px;left:17%;right:17%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.fbis{font-family:'Amiri',serif;font-size:1.32rem;color:var(--gold);margin-bottom:11px}
+.ftxt{font-size:0.74rem;color:var(--txs);line-height:1.9;font-family:'Cairo',sans-serif;font-weight:300}
+.foss{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.065);border-radius:20px;padding:6px 15px;font-size:0.68rem;color:var(--txs);font-family:'Cairo',sans-serif;direction:ltr}
+
+/* ─── Responsive ─── */
+@media(max-width:600px){.msgrid{grid-template-columns:repeat(2,1fr)}.pgrid{grid-template-columns:1fr}.mbody{padding:17px 17px 26px}.msv{font-size:0.74rem}}
+@media(max-width:400px){.srow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="sf"></canvas>
+<div class="nb nb1"></div><div class="nb nb2"></div><div class="nb nb3"></div>
+
+<!-- Floating controls -->
+<div class="fctl">
+  <button class="cbtn" id="aBtn" title="تشغيل الصوت">🔇</button>
+  <div class="lpill" role="group" aria-label="اختيار اللغة">
+    <button class="lopt on" data-l="ar" onclick="setLang('ar')">العربية</button>
+    <button class="lopt" data-l="en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- HEADER -->
+<header>
+  <div class="lw">
+    <div class="lro"><span class="li">🌌</span></div>
+    <div class="lri"></div>
+  </div>
+  <h1 class="st">Voices of the Universe</h1>
+  <p class="star" data-ar="أصوات الكون" data-en="Voices of the Universe">أصوات الكون</p>
+  <p class="ssub" data-ar="رحلة إلى ما وراء النجوم — تأمّل عظمة الخالق في مخلوقاته" data-en="A journey beyond the stars — contemplate the Creator's greatness">رحلة إلى ما وراء النجوم — تأمّل عظمة الخالق في مخلوقاته</p>
+  <span class="nbadge" data-ar="📡 بيانات موثقة من ناسا & وكالة الفضاء الأوروبية" data-en="📡 Data sourced from NASA & ESA (Official)">📡 بيانات موثقة من ناسا & وكالة الفضاء الأوروبية</span>
+</header>
+
+<!-- VERSE BANNER -->
+<div class="vwrap">
+  <div class="vb" id="vb">
+    <span class="vorn">﷽</span>
+    <div class="vtxt" id="vtxt"></div>
+    <div class="vref" id="vref"></div>
+    <div class="vdots" id="vdts"></div>
+  </div>
+</div>
+
+<!-- PLANETS -->
+<div class="psec">
+  <p class="eye" data-ar="المجموعة الشمسية" data-en="Solar System">المجموعة الشمسية</p>
+  <h2 class="sec" data-ar="استكشف الكواكب الثمانية" data-en="Explore the Eight Planets">استكشف الكواكب الثمانية</h2>
+  <div class="pgrid" id="pgrid"></div>
+</div>
+
+<!-- COSMOS FACTS -->
+<div class="csec">
+  <p class="eye" data-ar="حقائق كونية" data-en="Cosmic Facts">حقائق كونية</p>
+  <h2 class="sec" data-ar="الكون في أرقام" data-en="The Universe in Numbers">الكون في أرقام</h2>
+  <div class="fgrid" id="fgrid"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fbis">﴿ وَكَذَلِكَ نُرِي إِبْرَاهِيمَ مَلَكُوتَ السَّمَاوَاتِ وَالأَرْضِ ﴾</div>
+  <p class="ftxt" data-ar="جميع البيانات الفلكية مستقاة من ناسا ووكالة الفضاء الأوروبية ESA<br>صُنع بمحبة لمن يتأمل عظمة الخالق في مخلوقاته 🌙" data-en="All astronomical data sourced from NASA & ESA<br>Built with love for those who contemplate the Creator's greatness 🌙">
+    جميع البيانات الفلكية مستقاة من ناسا ووكالة الفضاء الأوروبية ESA<br>
+    صُنع بمحبة لمن يتأمل عظمة الخالق في مخلوقاته 🌙
+  </p>
+  <div class="foss">⭐ Open Source · MIT License · Pure HTML/CSS/JS · No frameworks</div>
+</footer>
+
+</div><!-- wrap -->
+
+<!-- MODAL -->
+<div class="mov" id="mov" role="dialog" aria-modal="true">
+  <div class="mo" id="mo">
+    <div class="mhero">
+      <div class="mhbg" id="mhbg"></div>
+      <div class="mpsp" id="mpsp"></div>
+      <button class="mcls" id="mcls" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="mbody">
+      <div style="margin-bottom:15px">
+        <div class="mnar" id="mnar"></div>
+        <div class="mnen" id="mnen"></div>
+      </div>
+      <p class="mtag" id="mtag"></p>
+      <div class="msgrid" id="mst"></div>
+      <div class="msec" id="msec1" data-ar="نظرة عامة" data-en="Overview">نظرة عامة</div>
+      <p class="mdesc" id="mdesc"></p>
+      <div class="msec" id="msec2" data-ar="حقائق مثيرة" data-en="Interesting Facts">حقائق مثيرة</div>
+      <ul class="mfl" id="mfl"></ul>
+      <a class="nlink" id="nlink" target="_blank" rel="noopener noreferrer">🛸 NASA Official Page</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA
+══════════════════════════════════════════ */
+const VERSES=[
+  {t:"﴿ وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ ﴾",r:"سورة الذاريات — الآية ٤٧"},
+  {t:"﴿ تَبَارَكَ الَّذِي جَعَلَ فِي السَّمَاءِ بُرُوجًا وَجَعَلَ فِيهَا سِرَاجًا وَقَمَرًا مُّنِيرًا ﴾",r:"سورة الفرقان — الآية ٦١"},
+  {t:"﴿ أَفَلَمْ يَنظُرُوا إِلَى السَّمَاءِ فَوْقَهُمْ كَيْفَ بَنَيْنَاهَا وَزَيَّنَّاهَا وَمَا لَهَا مِن فُرُوجٍ ﴾",r:"سورة ق — الآية ٦"},
+  {t:"﴿ وَجَعَلْنَا السَّمَاءَ سَقْفًا مَّحْفُوظًا وَهُمْ عَنْ آيَاتِهَا مُعْرِضُونَ ﴾",r:"سورة الأنبياء — الآية ٣٢"},
+  {t:"﴿ إِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ لِّأُولِي الأَلْبَابِ ﴾",r:"سورة آل عمران — الآية ١٩٠"},
+  {t:"﴿ وَهُوَ الَّذِي خَلَقَ اللَّيْلَ وَالنَّهَارَ وَالشَّمْسَ وَالْقَمَرَ ۖ كُلٌّ فِي فَلَكٍ يَسْبَحُونَ ﴾",r:"سورة الأنبياء — الآية ٣٣"},
+  {t:"﴿ وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا ۚ ذَلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ ﴾",r:"سورة يس — الآية ٣٨"},
+  {t:"﴿ وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ وَجَعَلْنَاهَا رُجُومًا لِّلشَّيَاطِينِ ﴾",r:"سورة الملك — الآية ٥"},
+];
+
+const PL=[
+  {id:"mercury",en:"Mercury",ar:"عُطارد",ring:false,
+   oar:"الأول من الشمس",oen:"1st from Sun",
+   sty:`background:radial-gradient(circle at 35% 32%,#d4c4b0,#b0a090 40%,#7a6a5a 80%,#4a3a2a);box-shadow:0 8px 30px rgba(176,160,144,0.36),inset -13px -8px 26px rgba(0,0,0,0.54);`,
+   gl:`background:radial-gradient(ellipse at 50% 50%,rgba(176,160,144,0.22),transparent 70%)`,
+   tar:"أصغر كواكب المجموعة الشمسية وأقربها إلى الشمس، يُهيمن عليه الفضاء الخارجي.",
+   ten:"The smallest planet and closest to the Sun — dominated by the merciless void.",
+   sar:[{l:"القطر",v:"٤٬٨٧٩ كم"},{l:"المدة المدارية",v:"٨٨ يوم أرضي"}],
+   sen:[{l:"Diameter",v:"4,879 km"},{l:"Orbital Period",v:"88 Earth days"}],
+   msar:[{i:"🌡",v:"٤٣٠°م",l:"أقصى حرارة"},{i:"❄️",v:"−١٨٠°م",l:"أدنى حرارة"},{i:"🌍",v:"٠٫٠٥٥ ×",l:"كتلة الأرض"},{i:"📏",v:"٥٧٫٩ م كم",l:"البُعد عن الشمس"},{i:"⚡",v:"٤٧٫٤ كم/ث",l:"سرعة المدار"},{i:"🌙",v:"لا أقمار",l:"أقمار طبيعية"}],
+   msen:[{i:"🌡",v:"430°C",l:"Max temp"},{i:"❄️",v:"−180°C",l:"Min temp"},{i:"🌍",v:"0.055x",l:"Earth mass"},{i:"📏",v:"57.9M km",l:"From Sun"},{i:"⚡",v:"47.4 km/s",l:"Orbital speed"},{i:"🌙",v:"No moons",l:"Satellites"}],
+   dar:"عطارد هو أصغر كواكب المجموعة الشمسية وأقربها للشمس. يفتقر إلى غلاف جوي حقيقي مما يجعل درجات حرارته تتذبذب بشكل هائل. سطحه مليء بالفوهات الناجمة عن اصطدام النيازك، ويشبه إلى حد كبير سطح القمر.",
+   den:"Mercury is the smallest planet in the Solar System. It lacks a true atmosphere, causing extreme temperature swings. Its crater-covered surface closely resembles Earth's Moon.",
+   far:["رغم قربه الشديد من الشمس، الزهرة أشد حرارة منه بفضل غلافها الجوي الكثيف.","يوم عطارد أطول من عامه! يستغرق ٥٩ يومًا أرضيًا ليدور حول نفسه مرة واحدة.","مسبار ماسنجر التابع لناسا درسه تفصيليًا بين ٢٠١١ و٢٠١٥.","يُعتقد أن نواته الحديدية تمثّل ٨٥٪ من نصف قطره."],
+   fen:["Despite being closest to the Sun, Venus is hotter due to its thick atmosphere.","A day on Mercury (59 Earth days) is longer than its year (88 days).","NASA's MESSENGER probe studied Mercury in detail from 2011–2015.","Its iron core makes up ~85% of its radius."],
+   url:"https://science.nasa.gov/mercury/"},
+  {id:"venus",en:"Venus",ar:"الزُّهَرة",ring:false,
+   oar:"الثانية من الشمس",oen:"2nd from Sun",
+   sty:`background:radial-gradient(circle at 35% 30%,#f8e8a0,#d4a850 42%,#a07830 72%,#6a4810);box-shadow:0 8px 30px rgba(232,192,112,0.44),inset -13px -8px 26px rgba(0,0,0,0.41);`,
+   gl:`background:radial-gradient(ellipse at 50% 50%,rgba(232,192,112,0.22),transparent 70%)`,
+   tar:"شقيقة الأرض الملتهبة — ألمع جرم في السماء الليلية بعد القمر.",
+   ten:"Earth's scorching twin — the brightest object in the night sky after the Moon.",
+   sar:[{l:"القطر",v:"١٢٬١٠٤ كم"},{l:"المدة المدارية",v:"٢٢٥ يوم أرضي"}],
+   sen:[{l:"Diameter",v:"12,104 km"},{l:"Orbital Period",v:"225 Earth days"}],
+   msar:[{i:"🌡",v:"٤٦٥°م",l:"متوسط الحرارة"},{i:"💨",v:"CO₂ ٩٦٪",l:"الغلاف الجوي"},{i:"🌍",v:"٠٫٨١٥ ×",l:"كتلة الأرض"},{i:"📏",v:"١٠٨٫٢ م كم",l:"البُعد عن الشمس"},{i:"⏰",v:"٢٤٣ يوم",l:"اليوم الزهري"},{i:"🌙",v:"لا أقمار",l:"أقمار طبيعية"}],
+   msen:[{i:"🌡",v:"465°C",l:"Avg temp"},{i:"💨",v:"CO₂ 96%",l:"Atmosphere"},{i:"🌍",v:"0.815x",l:"Earth mass"},{i:"📏",v:"108.2M km",l:"From Sun"},{i:"⏰",v:"243 days",l:"Day length"},{i:"🌙",v:"No moons",l:"Satellites"}],
+   dar:"الزهرة هي الكوكب الثاني في المجموعة الشمسية وأكثرها سخونة رغم عدم كونها الأقرب للشمس. غلافها الكثيف من ثاني أكسيد الكربون يُحدث احتباسًا حراريًا هائلًا. تدور في الاتجاه المعاكس لمعظم الكواكب.",
+   den:"Venus is the second planet and hottest in the Solar System despite not being closest to the Sun. Its thick CO₂ atmosphere creates a runaway greenhouse effect. Venus rotates opposite to most planets.",
+   far:["على الزهرة تشرق الشمس من الغرب لأنها تدور بعكس اتجاه معظم الكواكب.","يوم الزهرة (٢٤٣ يوم) أطول من عامها (٢٢٥ يوم).","الضغط الجوي على سطحها ٩٢ ضعف الضغط الأرضي.","الزهرة هي الجرم الأكثر سطوعًا في السماء الليلية بعد القمر."],
+   fen:["The Sun rises in the west on Venus due to its retrograde rotation.","A Venusian day (243 days) is longer than its year (225 days).","Surface pressure is 92 times Earth's atmospheric pressure.","Venus is the brightest natural object in the night sky after the Moon."],
+   url:"https://science.nasa.gov/venus/"},
+  {id:"earth",en:"Earth",ar:"الأرض",ring:false,
+   oar:"الثالثة من الشمس",oen:"3rd from Sun",
+   sty:`background:radial-gradient(circle at 35% 30%,#5098d8 8%,#2a7aac 28%,#27ae60 52%,#1a4f8a 76%,#0a203a);box-shadow:0 8px 30px rgba(42,128,185,0.44),inset -13px -8px 26px rgba(0,0,0,0.41);`,
+   gl:`background:radial-gradient(ellipse at 50% 50%,rgba(42,128,185,0.24),transparent 70%)`,
+   tar:"كوكبنا الأزرق — الوحيد المعروف الذي تزدهر عليه الحياة في الكون.",
+   ten:"Our pale blue dot — the only known planet to harbor life in the Universe.",
+   sar:[{l:"القطر",v:"١٢٬٧٤٢ كم"},{l:"المدة المدارية",v:"٣٦٥٫٢٥ يوم"}],
+   sen:[{l:"Diameter",v:"12,742 km"},{l:"Orbital Period",v:"365.25 days"}],
+   msar:[{i:"🌡",v:"١٥°م",l:"متوسط الحرارة"},{i:"💨",v:"N₂ + O₂",l:"الغلاف الجوي"},{i:"💧",v:"٧١٪",l:"المياه السطحية"},{i:"📏",v:"١٤٩٫٦ م كم",l:"البُعد عن الشمس"},{i:"🌙",v:"قمر واحد",l:"أقمار طبيعية"},{i:"⏰",v:"٢٤ ساعة",l:"طول اليوم"}],
+   msen:[{i:"🌡",v:"15°C",l:"Avg temp"},{i:"💨",v:"N₂ + O₂",l:"Atmosphere"},{i:"💧",v:"71%",l:"Surface water"},{i:"📏",v:"149.6M km",l:"From Sun"},{i:"🌙",v:"1 Moon",l:"Satellites"},{i:"⏰",v:"24 hours",l:"Day length"}],
+   dar:"الأرض ثالث كوكب من الشمس والكوكب الوحيد المعروف الذي تزدهر عليه الحياة. تحظى بغلاف جوي مثالي ودرجات حرارة ملائمة ومياه سائلة على سطحها. مجالها المغناطيسي يحميها من الرياح الشمسية الضارة.",
+   den:"Earth is the third planet and only known world to harbor life. It has the perfect atmosphere, suitable temperatures, and liquid water. Its magnetic field protects it from harmful solar winds.",
+   far:["الأرض مفلطحة قليلًا عند القطبين ومنتفخة عند خط الاستواء.","تتحرك القارات بضعة سنتيمترات في السنة بسبب حركة الصفائح التكتونية.","القمر يبتعد عن الأرض بمعدل ٣٫٨ سم كل سنة.","الأرض هي الكوكب الصخري الأكبر والأكثر كثافة في المجموعة الشمسية."],
+   fen:["Earth bulges at the equator due to its rotation — it is not a perfect sphere.","Tectonic plates move a few centimeters per year, shaping continents over millions of years.","The Moon drifts away from Earth by ~3.8 cm every year.","Earth is the largest and densest rocky planet in the Solar System."],
+   url:"https://science.nasa.gov/earth/"},
+  {id:"mars",en:"Mars",ar:"المِرِّيخ",ring:false,
+   oar:"الرابع من الشمس",oen:"4th from Sun",
+   sty:`background:radial-gradient(circle at 35% 30%,#e06840,#c04828 40%,#8a2810 70%,#5a1a08);box-shadow:0 8px 30px rgba(192,82,42,0.44),inset -13px -8px 26px rgba(0,0,0,0.51);`,
+   gl:`background:radial-gradient(ellipse at 50% 50%,rgba(192,82,42,0.24),transparent 70%)`,
+   tar:"الكوكب الأحمر — موطن أعلى بركان وأعمق وادٍ في المجموعة الشمسية.",
+   ten:"The Red Planet — home to the tallest volcano and deepest canyon in the Solar System.",
+   sar:[{l:"القطر",v:"٦٬٧٧٩ كم"},{l:"المدة المدارية",v:"٦٨٧ يوم أرضي"}],
+   sen:[{l:"Diameter",v:"6,779 km"},{l:"Orbital Period",v:"687 Earth days"}],
+   msar:[{i:"🌡",v:"−٦٠°م",l:"متوسط الحرارة"},{i:"💨",v:"CO₂ ٩٥٪",l:"الغلاف الجوي"},{i:"⛰",v:"٢١٫٩ كم",l:"ارتفاع أوليمبوس"},{i:"📏",v:"٢٢٧٫٩ م كم",l:"البُعد عن الشمس"},{i:"🌙",v:"فوبوس وديموس",l:"الأقمار الطبيعية"},{i:"⏰",v:"٢٤٫٦ ساعة",l:"طول اليوم"}],
+   msen:[{i:"🌡",v:"−60°C",l:"Avg temp"},{i:"💨",v:"CO₂ 95%",l:"Atmosphere"},{i:"⛰",v:"21.9 km",l:"Olympus Mons"},{i:"📏",v:"227.9M km",l:"From Sun"},{i:"🌙",v:"Phobos & Deimos",l:"Satellites"},{i:"⏰",v:"24.6 hours",l:"Day length"}],
+   dar:"المريخ هو الكوكب الرابع ويُعرف بلونه الأحمر المميز الناتج عن أكسيد الحديد على سطحه. يحتوي على أعلى بركان في المجموعة الشمسية (أوليمبوس مونس) وأعمق وادٍ (فاليس مارينيريس).",
+   den:"Mars is the fourth planet, known for its red color from iron oxide. It hosts the Solar System's tallest volcano (Olympus Mons) and deepest canyon (Valles Marineris).",
+   far:["أوليمبوس مونس أعلى ثلاث مرات من قمة إيفرست.","وادي مارينيريس يمتد أكثر من ٤٠٠٠ كم — كعرض قارة أمريكا.","مسبار بيرسيفيرانس يبحث الآن على سطح المريخ عن آثار الحياة القديمة.","أُثبت وجود ماء متجمد تحت سطح المريخ وفي قطبَيه."],
+   fen:["Olympus Mons is 3× taller than Mount Everest.","Valles Marineris stretches over 4,000 km — roughly the width of North America.","NASA's Perseverance rover is actively searching Mars for ancient microbial life.","Frozen water ice exists beneath Mars' surface and at its poles."],
+   url:"https://science.nasa.gov/mars/"},
+  {id:"jupiter",en:"Jupiter",ar:"المُشتَرِي",ring:false,
+   oar:"الخامس من الشمس",oen:"5th from Sun",
+   sty:`background:radial-gradient(circle at 35% 30%,#e8c880 8%,#c09050 22%,#d4b060 38%,#a87040 54%,#c8a060 68%,#9a6030);box-shadow:0 8px 30px rgba(200,160,96,0.41),inset -13px -8px 26px rgba(0,0,0,0.41);`,
+   gl:`background:radial-gradient(ellipse at 50% 50%,rgba(200,160,96,0.22),transparent 70%)`,
+   tar:"ملك الكواكب — أكبرها وأكثرها كتلةً في المجموعة الشمسية.",
+   ten:"King of planets — the largest and most massive in the Solar System.",
+   sar:[{l:"القطر",v:"١٣٩٬٨٢٠ كم"},{l:"المدة المدارية",v:"١٢ سنة أرضية"}],
+   sen:[{l:"Diameter",v:"139,820 km"},{l:"Orbital Period",v:"12 Earth years"}],
+   msar:[{i:"🌍",v:"٣١٨ ×",l:"كتلة الأرض"},{i:"🌪",v:"٣٥٠+ سنة",l:"العاصفة الحمراء"},{i:"🌙",v:"٩٥ قمرًا",l:"الأقمار الطبيعية"},{i:"📏",v:"٧٧٨٫٥ م كم",l:"البُعد عن الشمس"},{i:"💨",v:"H₂ + He",l:"الغلاف الجوي"},{i:"⚡",v:"الأقوى",l:"المجال المغناطيسي"}],
+   msen:[{i:"🌍",v:"318x",l:"Earth mass"},{i:"🌪",v:"350+ yrs",l:"Great Red Spot"},{i:"🌙",v:"95 moons",l:"Satellites"},{i:"📏",v:"778.5M km",l:"From Sun"},{i:"💨",v:"H₂ + He",l:"Atmosphere"},{i:"⚡",v:"Strongest",l:"Magnetic field"}],
+   dar:"المشتري هو أكبر كواكب المجموعة الشمسية، كوكب غازي عملاق مكوّن أساسًا من الهيدروجين والهيليوم. العاصفة الحمراء الكبرى على سطحه مستمرة منذ أكثر من ٣٥٠ عامًا وحجمها أكبر من الأرض!",
+   den:"Jupiter is the Solar System's largest planet — a gas giant made mainly of hydrogen and helium. Its Great Red Spot is a storm larger than Earth that has lasted over 350 years.",
+   far:["يمكن وضع أكثر من ١٣٠٠ كوكب مثل الأرض داخل المشتري.","قمر يوروبا يُعتقد أنه يحتوي على محيط مائي تحت سطحه الجليدي.","يدور المشتري حول نفسه بسرعة — يوم واحد عليه يساوي ١٠ ساعات فقط.","مسبار جونو التابع لناسا يدرس المشتري منذ ٢٠١٦."],
+   fen:["Over 1,300 Earths could fit inside Jupiter.","Moon Europa likely has a liquid ocean beneath its icy surface.","Jupiter rotates so fast that one day equals only ~10 Earth hours.","NASA's Juno spacecraft has been orbiting Jupiter since 2016."],
+   url:"https://science.nasa.gov/jupiter/"},
+  {id:"saturn",en:"Saturn",ar:"زُحَل",ring:true,
+   oar:"السادس من الشمس",oen:"6th from Sun",
+   sty:`background:radial-gradient(circle at 35% 30%,#f0d890,#d4b870 40%,#b09050 65%,#8a7040);box-shadow:0 8px 30px rgba(212,176,112,0.41),inset -13px -8px 26px rgba(0,0,0,0.41);`,
+   gl:`background:radial-gradient(ellipse at 50% 50%,rgba(212,176,112,0.22),transparent 70%)`,
+   tar:"جوهرة الكون — يحمل أجمل حلقات في المجموعة الشمسية.",
+   ten:"The Jewel of the Solar System — bearing the most spectacular ring system known.",
+   sar:[{l:"القطر",v:"١١٦٬٤٦٠ كم"},{l:"المدة المدارية",v:"٢٩٫٥ سنة أرضية"}],
+   sen:[{l:"Diameter",v:"116,460 km"},{l:"Orbital Period",v:"29.5 Earth years"}],
+   msar:[{i:"💍",v:"٣٠٠٬٠٠٠ كم",l:"اتساع الحلقات"},{i:"🌍",v:"٩٥ ×",l:"كتلة الأرض"},{i:"🌙",v:"١٤٦ قمرًا",l:"الأقمار الطبيعية"},{i:"📏",v:"١٫٤٣ مليار كم",l:"البُعد عن الشمس"},{i:"💧",v:"أخف من الماء",l:"الكثافة"},{i:"⏰",v:"١٠٫٧ ساعة",l:"طول اليوم"}],
+   msen:[{i:"💍",v:"300,000 km",l:"Ring span"},{i:"🌍",v:"95x",l:"Earth mass"},{i:"🌙",v:"146 moons",l:"Satellites"},{i:"📏",v:"1.43B km",l:"From Sun"},{i:"💧",v:"Less than water",l:"Density"},{i:"⏰",v:"10.7 hours",l:"Day length"}],
+   dar:"زحل هو الكوكب السادس ويشتهر بحلقاته الرائعة المصنوعة من الجليد والصخور. كثافته أقل من كثافة الماء! قمره تيتان لديه غلاف جوي كثيف وبحيرات من الميثان السائل.",
+   den:"Saturn is the sixth planet, famous for its spectacular rings made of ice and rock. It's less dense than water! Its moon Titan has a thick atmosphere and lakes of liquid methane.",
+   far:["حلقات زحل رغم اتساعها لا يتجاوز سمكها كيلومترًا واحدًا.","زحل هو الكوكب الوحيد الأقل كثافة من الماء السائل.","قمر إنسيلادوس يُطلق ينابيع من الماء في الفضاء.","مسبار كاسيني أمضى ١٣ عامًا يدرس زحل ثم أُحرق داخله عمدًا عام ٢٠١٧."],
+   fen:["Saturn's rings are incredibly wide but only ~1 km thick.","Saturn is the only planet less dense than liquid water — it would float!","Moon Enceladus shoots water vapor geysers into space.","NASA's Cassini orbited Saturn for 13 years before a deliberate plunge in 2017."],
+   url:"https://science.nasa.gov/saturn/"},
+  {id:"uranus",en:"Uranus",ar:"أورانوس",ring:false,
+   oar:"السابع من الشمس",oen:"7th from Sun",
+   sty:`background:radial-gradient(circle at 35% 30%,#90e0e8,#50c0c8 42%,#2a9898 66%,#1a6868);box-shadow:0 8px 30px rgba(91,200,200,0.41),inset -13px -8px 26px rgba(0,0,0,0.44);`,
+   gl:`background:radial-gradient(ellipse at 50% 50%,rgba(91,200,200,0.22),transparent 70%)`,
+   tar:"الكوكب المائل — يدور على جانبه في مدار غريب وفريد من نوعه.",
+   ten:"The tilted planet — it rolls along its orbit on its side in a completely unique fashion.",
+   sar:[{l:"القطر",v:"٥٠٬٧٢٤ كم"},{l:"المدة المدارية",v:"٨٤ سنة أرضية"}],
+   sen:[{l:"Diameter",v:"50,724 km"},{l:"Orbital Period",v:"84 Earth years"}],
+   msar:[{i:"🌡",v:"−٢٢٤°م",l:"أبرد طبقاته"},{i:"🌀",v:"٩٨°",l:"ميلان المحور"},{i:"🌙",v:"٢٧ قمرًا",l:"الأقمار الطبيعية"},{i:"📏",v:"٢٫٨٧ مليار كم",l:"البُعد عن الشمس"},{i:"💎",v:"H₂O + CH₄",l:"التكوين الداخلي"},{i:"⏰",v:"١٧٫٢ ساعة",l:"طول اليوم"}],
+   msen:[{i:"🌡",v:"−224°C",l:"Coldest temp"},{i:"🌀",v:"98°",l:"Axial tilt"},{i:"🌙",v:"27 moons",l:"Satellites"},{i:"📏",v:"2.87B km",l:"From Sun"},{i:"💎",v:"H₂O + CH₄",l:"Interior"},{i:"⏰",v:"17.2 hours",l:"Day length"}],
+   dar:"أورانوس هو الكوكب السابع ويُعرف بمحوره المائل بشكل استثنائي — يدور كأنه مُضطجع على جانبه. وهو كوكب جليدي عملاق يُشكّل الجليد المائي والميثان والأمونيا معظم بنيته الداخلية.",
+   den:"Uranus is the seventh planet, famous for its extreme 98° axial tilt — it literally rolls on its side. It's an ice giant composed mostly of water ice, methane, and ammonia.",
+   far:["أورانوس هو أبرد كوكب في المجموعة الشمسية رغم أنه ليس الأبعد.","بسبب ميلانه، يختبر كل قطب ٤٢ سنة من الضوء ثم ٤٢ سنة من الظلام.","اكتُشف عام ١٧٨١ بالتلسكوب — أول كوكب يُكتشف في العصر الحديث.","فوياجر ٢ هو الوحيد الذي زار أورانوس عام ١٩٨٦."],
+   fen:["Uranus is the coldest planet in the Solar System despite not being farthest.","Each pole experiences 42 years of continuous sunlight, then 42 years of darkness.","Discovered by William Herschel in 1781 — first planet found with a telescope.","Only Voyager 2 has visited Uranus, flying by in 1986."],
+   url:"https://science.nasa.gov/uranus/"},
+  {id:"neptune",en:"Neptune",ar:"نِبتون",ring:false,
+   oar:"الثامن من الشمس",oen:"8th from Sun",
+   sty:`background:radial-gradient(circle at 35% 30%,#4878e8,#2848c0 42%,#1030a0 66%,#080c6a);box-shadow:0 8px 30px rgba(40,80,200,0.5),inset -13px -8px 26px rgba(0,0,0,0.51);`,
+   gl:`background:radial-gradient(ellipse at 50% 50%,rgba(40,80,200,0.26),transparent 70%)`,
+   tar:"عاصفة الكون الزرقاء — موطن أسرع رياح في المجموعة الشمسية.",
+   ten:"The blue storm world — home to the fastest winds in the Solar System.",
+   sar:[{l:"القطر",v:"٤٩٬٢٤٤ كم"},{l:"المدة المدارية",v:"١٦٥ سنة أرضية"}],
+   sen:[{l:"Diameter",v:"49,244 km"},{l:"Orbital Period",v:"165 Earth years"}],
+   msar:[{i:"💨",v:"٢١٠٠ كم/س",l:"سرعة الرياح"},{i:"🌍",v:"١٧ ×",l:"كتلة الأرض"},{i:"🌙",v:"١٦ قمرًا",l:"الأقمار الطبيعية"},{i:"📏",v:"٤٫٥ مليار كم",l:"البُعد عن الشمس"},{i:"🌡",v:"−٢١٤°م",l:"متوسط الحرارة"},{i:"⏰",v:"١٦ ساعة",l:"طول اليوم"}],
+   msen:[{i:"💨",v:"2,100 km/h",l:"Wind speed"},{i:"🌍",v:"17x",l:"Earth mass"},{i:"🌙",v:"16 moons",l:"Satellites"},{i:"📏",v:"4.5B km",l:"From Sun"},{i:"🌡",v:"−214°C",l:"Avg temp"},{i:"⏰",v:"16 hours",l:"Day length"}],
+   dar:"نبتون هو الكوكب الثامن والأبعد عن الشمس. يُعرف بزرقته الداكنة الناتجة عن الميثان في غلافه الجوي، وبأسرع رياح في المجموعة الشمسية تتجاوز ٢١٠٠ كيلومتر في الساعة!",
+   den:"Neptune is the eighth and farthest planet from the Sun. Its deep blue color comes from atmospheric methane. It hosts the Solar System's fastest winds, exceeding 2,100 km/h.",
+   far:["نبتون هو الكوكب الوحيد غير المرئي بالعين المجردة في السماء.","اكتُشف عام ١٨٤٦ عن طريق الحسابات الرياضية قبل رصده بالتلسكوب!","قمر تريتون يدور في اتجاه عكسي لدوران الكوكب — مما يشير لأنه كويكب مُلتقط.","يستغرق ضوء الشمس ٤ ساعات ليصل إلى نبتون."],
+   fen:["Neptune is the only planet invisible to the naked eye.","It was predicted mathematically in 1846 before being observed through a telescope!","Moon Triton orbits backwards, suggesting it was gravitationally captured.","Sunlight takes approximately 4 hours to reach Neptune."],
+   url:"https://science.nasa.gov/neptune/"},
+];
+
+const CF=[
+  {i:"⭐",tar:"نجوم لا تُحصى",ten:"Countless Stars",par:"يُقدّر العلماء أن الكون الملاحظ يحتوي على أكثر من ٢٠٠ مليار تريليون نجم — أكثر من حبات الرمل على شواطئ الأرض.",pen:"Scientists estimate the observable universe contains over 200 billion trillion stars — more than all grains of sand on Earth's beaches.",g:"linear-gradient(90deg,#c9a84c,transparent)"},
+  {i:"🌌",tar:"مجرة درب التبانة",ten:"The Milky Way",par:"مجرتنا تحتوي وحدها على ما بين ٢٠٠ و٤٠٠ مليار نجم، وقطرها ١٠٠٬٠٠٠ سنة ضوئية.",pen:"Our galaxy alone holds 200–400 billion stars, spanning 100,000 light-years in diameter.",g:"linear-gradient(90deg,#4ecdc4,transparent)"},
+  {i:"🕳",tar:"الثقوب السوداء",ten:"Black Holes",par:"الثقب الأسود M87* صوّرته ناسا عام ٢٠١٩ لأول مرة — كتلته ٦٫٥ مليار ضعف كتلة الشمس.",pen:"Black hole M87* was imaged for the first time in 2019. Its mass is 6.5 billion times that of our Sun.",g:"linear-gradient(90deg,#9b59b6,transparent)"},
+  {i:"💫",tar:"التمدد الكوني",ten:"Cosmic Expansion",par:"يتمدد الكون بتسارع مستمر بسبب الطاقة المظلمة التي تُشكّل نحو ٦٨٪ من إجمالي الكون.",pen:"The universe expands at an accelerating rate driven by dark energy, comprising ~68% of the total universe.",g:"linear-gradient(90deg,#e74c3c,transparent)"},
+  {i:"🔭",tar:"ما وراء الأفق",ten:"Beyond the Horizon",par:"الكون الملاحظ قطره نحو ٩٣ مليار سنة ضوئية، لكن الكون الحقيقي قد يكون لا نهائيًا.",pen:"The observable universe spans ~93 billion light-years, but the actual universe may be infinite.",g:"linear-gradient(90deg,#3498db,transparent)"},
+  {i:"🌠",tar:"السنة الضوئية",ten:"The Light-Year",par:"السنة الضوئية تساوي ٩٫٤٦ تريليون كيلومتر. أقرب نجم لشمسنا (بروكسيما قنطوري) يبعد ٤٫٢٤ سنة ضوئية.",pen:"A light-year = 9.46 trillion km. The nearest star (Proxima Centauri) is 4.24 light-years away.",g:"linear-gradient(90deg,#27ae60,transparent)"},
+];
+
+/* ══════════════════════════════════════════
+   LANGUAGE SYSTEM
+══════════════════════════════════════════ */
+let lang='ar';
+const T={
+  ar:{explore:'🔭 استكشف المزيد',ov:'نظرة عامة',facts:'حقائق مثيرة',nasa:'🛸 الصفحة الرسمية على ناسا'},
+  en:{explore:'🔭 Explore',ov:'Overview',facts:'Interesting Facts',nasa:'🛸 NASA Official Page'},
+};
+
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l;
+  const isAr=l==='ar';
+  document.documentElement.dir=isAr?'rtl':'ltr';
+  document.body.style.direction=isAr?'rtl':'ltr';
+  document.body.style.textAlign=isAr?'right':'left';
+  document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.querySelectorAll('[data-ar][data-en]').forEach(el=>{const v=el.dataset[l];if(v)el.innerHTML=v;});
+  document.getElementById('pgrid').innerHTML='';
+  document.getElementById('fgrid').innerHTML='';
+  renderPlanets(); renderFacts();
+}
+
+/* ══════════════════════════════════════════
+   RENDER PLANETS
+══════════════════════════════════════════ */
+function renderPlanets(){
+  const g=document.getElementById('pgrid');
+  PL.forEach((p,i)=>{
+    const isAr=lang==='ar';
+    const div=document.createElement('div');
+    div.className='pc'; div.style.animationDelay=`${i*0.06}s`;
+    const stats=isAr?p.sar:p.sen;
+    div.innerHTML=`
+      <div class="cvis">
+        <div class="cgl" style="${p.gl}"></div>
+        <div class="psp${p.ring?' ring':''}" style="${p.sty}"></div>
+        <div class="obadge">${isAr?p.oar:p.oen}</div>
+      </div>
+      <div class="cbody">
+        <div class="pnen">${p.en}</div>
+        <div class="pnar">${p.ar}</div>
+        <p class="ptag">${isAr?p.tar:p.ten}</p>
+        <div class="srow">${stats.map(s=>`<div class="spill"><div class="slbl">${s.l}</div><div class="sval">${s.v}</div></div>`).join('')}</div>
+        <button class="exbtn" onclick="openModal('${p.id}')">${T[lang].explore}</button>
+      </div>`;
+    g.appendChild(div);
+  });
+}
+
+/* ══════════════════════════════════════════
+   RENDER FACTS
+══════════════════════════════════════════ */
+function renderFacts(){
+  const g=document.getElementById('fgrid');
+  const isAr=lang==='ar';
+  CF.forEach(f=>{
+    const div=document.createElement('div');
+    div.className='fc'; div.style.setProperty('--fcg',f.g);
+    div.innerHTML=`<span class="fci">${f.i}</span><div class="fct">${isAr?f.tar:f.ten}</div><p class="fcp">${isAr?f.par:f.pen}</p>`;
+    g.appendChild(div);
+  });
+}
+
+/* ══════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════ */
+function openModal(id){
+  const p=PL.find(x=>x.id===id); if(!p) return;
+  const isAr=lang==='ar';
+  document.getElementById('mnen').textContent=p.en;
+  document.getElementById('mnar').textContent=p.ar;
+  document.getElementById('mtag').textContent=isAr?p.tar:p.ten;
+  document.getElementById('mdesc').textContent=isAr?p.dar:p.den;
+  document.getElementById('nlink').textContent=T[lang].nasa;
+  document.getElementById('nlink').href=p.url;
+  const mpsp=document.getElementById('mpsp');
+  mpsp.className='mpsp'+(p.ring?' ring':'');
+  mpsp.style.cssText=p.sty;
+  document.getElementById('mhbg').style.cssText=`${p.gl};position:absolute;inset:0;opacity:0.38;border-radius:26px 26px 0 0;`;
+  const ms=isAr?p.msar:p.msen;
+  document.getElementById('mst').innerHTML=ms.map(s=>`<div class="ms"><span class="msi">${s.i}</span><div class="msv">${s.v}</div><div class="msl">${s.l}</div></div>`).join('');
+  const fa=isAr?p.far:p.fen;
+  document.getElementById('mfl').innerHTML=fa.map(f=>`<li>${f}</li>`).join('');
+  document.getElementById('msec1').textContent=T[lang].ov;
+  document.getElementById('msec2').textContent=T[lang].facts;
+  document.getElementById('mov').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){document.getElementById('mov').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('mcls').addEventListener('click',closeModal);
+document.getElementById('mov').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* ══════════════════════════════════════════
+   VERSES
+══════════════════════════════════════════ */
+let vi=0;
+const vdts=document.getElementById('vdts');
+VERSES.forEach((_,i)=>{
+  const b=document.createElement('button');
+  b.className='vdot'+(i===0?' on':'');
+  b.setAttribute('aria-label',`آية ${i+1}`);
+  b.onclick=()=>{vi=i;showVerse(i,false);};
+  vdts.appendChild(b);
+});
+
+function showVerse(idx,fade=true){
+  const vb=document.getElementById('vb');
+  const dots=document.querySelectorAll('.vdot');
+  if(fade)vb.style.opacity=0;
+  setTimeout(()=>{
+    const v=VERSES[idx%VERSES.length];
+    document.getElementById('vtxt').textContent=v.t;
+    document.getElementById('vref').textContent=v.r;
+    dots.forEach((d,i)=>d.classList.toggle('on',i===idx%VERSES.length));
+    vb.style.opacity=1;
+  },fade?540:0);
+}
+showVerse(0,false);
+setInterval(()=>{vi=(vi+1)%VERSES.length;showVerse(vi);},7500);
+
+/* ══════════════════════════════════════════
+   STARFIELD
+══════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('sf'),ctx=c.getContext('2d');
+  let s=[];
+  function rs(){
+    c.width=window.innerWidth;c.height=window.innerHeight;s=[];
+    const n=Math.floor(c.width*c.height/2700);
+    for(let i=0;i<n;i++){const sz=Math.random()*2.1;s.push({x:Math.random()*c.width,y:Math.random()*c.height,sz,op:Math.random()*0.72+0.2,sp:Math.random()*0.7+0.3,ph:Math.random()*Math.PI*2});}
+  }
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);t+=0.005;
+    s.forEach(q=>{const o=q.op*(0.5+0.5*Math.sin(t*q.sp+q.ph));ctx.beginPath();ctx.arc(q.x,q.y,q.sz,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${o})`;ctx.fill();});
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',rs);rs();draw();
+})();
+
+/* ══════════════════════════════════════════
+   AUDIO
+══════════════════════════════════════════ */
+let AC=null,MG=null,playing=false,AN=[];
+function startAudio(){
+  AC=new(window.AudioContext||window.webkitAudioContext)();
+  MG=AC.createGain();MG.gain.setValueAtTime(0,AC.currentTime);
+  MG.gain.linearRampToValueAtTime(0.46,AC.currentTime+3);
+  MG.connect(AC.destination);
+  [[55,0.17,'sine'],[82.5,0.09,'sine'],[110,0.054,'sine'],[27.5,0.07,'sine'],[55,0.034,'triangle']].forEach(([f,g,t])=>{
+    const o=AC.createOscillator(),gn=AC.createGain(),lf=AC.createOscillator(),lg=AC.createGain();
+    o.type=t;o.frequency.value=f;lf.type='sine';lf.frequency.value=0.03+Math.random()*0.07;
+    lg.gain.value=f*0.003;lf.connect(lg);lg.connect(o.frequency);
+    gn.gain.value=g;o.connect(gn);gn.connect(MG);o.start();lf.start();AN.push(o,lf);
+  });
+  const bsz=AC.sampleRate*3,buf=AC.createBuffer(2,bsz,AC.sampleRate);
+  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<bsz;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(AC.sampleRate*0.9));}
+  const ns=AC.createBufferSource();ns.buffer=buf;ns.loop=true;
+  const nf=AC.createBiquadFilter();nf.type='lowpass';nf.frequency.value=270;
+  const ng=AC.createGain();ng.gain.value=0.012;
+  ns.connect(nf);nf.connect(ng);ng.connect(MG);ns.start();AN.push(ns);
+  function chime(){
+    const d=5+Math.random()*9;
+    setTimeout(()=>{
+      if(!playing)return;
+      const f=[440,528,396,660,330][Math.floor(Math.random()*5)];
+      const o=AC.createOscillator(),g=AC.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,AC.currentTime);
+      g.gain.linearRampToValueAtTime(0.052,AC.currentTime+0.12);
+      g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+4.5);
+      o.connect(g);g.connect(MG);o.start();o.stop(AC.currentTime+4.5);chime();
+    },d*1000);
+  }
+  chime();
+}
+function stopAudio(){
+  if(!AC)return;
+  MG.gain.linearRampToValueAtTime(0,AC.currentTime+2);
+  setTimeout(()=>{AN.forEach(n=>{try{n.stop()}catch(e){}});AN=[];AC.close();AC=null;MG=null;},2200);
+}
+const aBtn=document.getElementById('aBtn');
+aBtn.addEventListener('click',()=>{
+  if(!playing){startAudio();playing=true;aBtn.textContent='🔊';aBtn.classList.add('on');aBtn.title='إيقاف الصوت';}
+  else{stopAudio();playing=false;aBtn.textContent='🔇';aBtn.classList.remove('on');aBtn.title='تشغيل الصوت';}
+});
+
+/* INIT */
+renderPlanets();
+renderFacts();
+</script>
+</body>
+</html>
